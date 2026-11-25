@@ -52,6 +52,13 @@
             <artifactId>spring-boot-restclient</artifactId>
             <optional>true</optional>
         </dependency>
+        <!-- ZeusLogFields: yapılandırılmış log satırına izinli MDC alanlarını ILoggingEvent'ten okur.
+             optional: jar'ı uygulamanın loglama starter'ı / com.zeus module'ü zaten getirir. -->
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <optional>true</optional>
+        </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>

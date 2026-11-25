@@ -44,8 +44,8 @@ spring-boot-starter-parent:4.0.7
 
 | Modül | artifactId | Durum | İçerik |
 |-------|-----------|-------|--------|
-| base | `zeus-base` | ✅ gerçek | `GlobalExceptionHandler` + `ResourceNotFoundException` (ProblemDetail); `CorrelationId` + `ZeusServletInitializer` (WAR uygulamalarının ana sınıfı bunu genişletir) |
-| logger | `zeus-logger` | ✅ gerçek | `RequestLoggingFilter` (her istek loglanır) + `CorrelationIdFilter` (uçtan uca izleme; bkz. `gelistirmeler/18-correlation-id.md`) |
+| base | `zeus-base` | ✅ gerçek | `GlobalExceptionHandler` + `ResourceNotFoundException` (ProblemDetail); `CorrelationId` + `ZeusServletInitializer` (WAR uygulamalarının ana sınıfı bunu genişletir); `ZeusLogFields` — JSON log'a çıkan alanların izin listesi, anahtarı yalnız framework ekler (bkz. `gelistirmeler/25-log-alan-yonetimi.md`) |
+| logger | `zeus-logger` | ✅ gerçek | `RequestLoggingFilter` (her istek loglanır; `sessionId` log alanını doldurur, istek sonunda kayıtlı log alanlarını temizler) + `CorrelationIdFilter` (uçtan uca izleme; bkz. `gelistirmeler/18-correlation-id.md`) |
 | database | `zeus-database` | ✅ gerçek | `StoredProcedureExecutor` (JDBC, önbellekli) + `JpaStoredProcedureExecutor` |
 | service | `zeus-service` | ✅ gerçek | `AbstractCrudService` + `DtoMapper` |
 | ai | `zeus-ai` | ✅ gerçek | `ZeusAiAssistant` (sohbet + yapılandırılmış çıktı + tool calling) — Spring AI 2.x, OpenAI-uyumlu endpoint (vLLM/LiteLLM/OpenRouter). Bkz. `gelistirmeler/15-zeus-ai.md` |

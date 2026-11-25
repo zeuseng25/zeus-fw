@@ -1,11 +1,13 @@
 package com.zeus.framework.logger;
 
 import com.zeus.framework.correlation.CorrelationId;
+import com.zeus.framework.logging.ZeusLogFields;
 import org.springframework.boot.EnvironmentPostProcessor;
 import org.springframework.boot.SpringApplication;
 import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.core.env.MapPropertySource;
 
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -34,7 +36,10 @@ public class CorrelationLoggingEnvironmentPostProcessor implements EnvironmentPo
     @Override
     public void postProcessEnvironment(ConfigurableEnvironment environment,
                                        SpringApplication application) {
+        // JSON log alan izin listesi de buradan girer (WAR'da ZeusServletInitializer'ın yaptığının aynısı).
+        Map<String, Object> defaults = new HashMap<>(ZeusLogFields.VARSAYILANLAR);
+        defaults.put(PROPERTY, DEFAULT_PATTERN);
         environment.getPropertySources().addLast(new MapPropertySource(
-                "zeusCorrelationLoggingDefaults", Map.of(PROPERTY, DEFAULT_PATTERN)));
+                "zeusCorrelationLoggingDefaults", defaults));
     }
 }
