@@ -95,6 +95,16 @@ logging.structured.format.file=ecs
 ```
 
 Filebeat tarafı: `filestream` input + `ndjson` parser → `output.logstash` → Graylog Beats input'u.
+Çalışan ayar dosyası: [`25-filebeat.yml`](25-filebeat.yml). Graylog'da bir **Beats** input'u
+(port 5044) açılır; alanlar için extractor / pipeline gerekmez. Yerelde konteyner olarak:
+
+```bash
+docker run -d --name zeus-filebeat --user root --network <graylog-agi> \
+  -v "$WILDFLY_HOME/standalone/log:/logs:ro" \
+  -v "$PWD/gelistirmeler/25-filebeat.yml:/usr/share/filebeat/filebeat.yml:ro" \
+  docker.elastic.co/beats/filebeat:8.15.3 -e --strict.perms=false
+```
+
 İç içe ECS alanları Graylog'da `_` ile düzleşir (`log_level`, `service_name`); izinli MDC alanları
 kendi adlarıyla gelir (`correlationId`).
 

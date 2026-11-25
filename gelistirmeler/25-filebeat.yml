@@ -1,0 +1,19 @@
+# Zeus uygulamalarının Spring Boot ECS (JSON satır) log dosyalarını Graylog Beats input'una yollar.
+# Anlatım ve çalıştırma komutu: gelistirmeler/25-log-alan-yonetimi.md
+filebeat.inputs:
+  - type: filestream
+    id: zeus-app-json
+    paths:
+      - /logs/*.json       # WildFly'ın standalone/log dizini konteynere /logs olarak bağlanır
+    parsers:
+      - ndjson:            # her satır tek JSON; alanlar köke açılır
+          target: ""
+          overwrite_keys: true
+          add_error_key: true
+    fields:                # ortama göre değiştir
+      env: local
+      log_kaynagi: filebeat
+    fields_under_root: true
+    prospector.scanner.check_interval: 5s
+output.logstash:           # Graylog Beats input'u logstash (lumberjack) protokolünü konuşur
+  hosts: ["graylog:5044"]  # Graylog'un Beats input adresi
