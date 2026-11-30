@@ -347,3 +347,6 @@ koduna ikinci bir Spring AI import istisnası açılmadı ve tool bir kez yazıl
 - **MCP Resource / Prompt**: v1 yalnız Tool.
 - **Agent harness'ı** (deepagents karşılığı): ayrı tasarım turu; MCP tool yüzeyi onun altyapısı.
 - **`zeus-security`**: yukarıdaki bilinen boşluk.
+
+> **Adım adım entegrasyon** (uygulama geliştiricisi için yapılacaklar sırası, token'ın ne olduğu
+> ve Claude Code ile bağlanma): `26-mcp-entegrasyon-rehberi.md`.
