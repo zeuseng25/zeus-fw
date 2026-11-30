@@ -1,6 +1,7 @@
 package com.zeus.framework.boot;
 
 import com.zeus.framework.correlation.CorrelationId;
+import com.zeus.framework.logging.ZeusLogFields;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 
@@ -50,6 +51,8 @@ public abstract class ZeusServletInitializer extends SpringBootServletInitialize
         // Correlation ID'yi Spring Boot'un standart log pattern'ındaki yuvaya yerleştirir
         // (LOG_CORRELATION_PATTERN). Böylece isteğin tüm aşamaları aynı kimlikle basılır.
         defaults.put("logging.pattern.correlation", "[%X{" + CorrelationId.MDC_KEY + ":-}] ");
+        // Yapılandırılmış (JSON) loga yalnız framework'ün kayıtlı alanları çıkar.
+        defaults.putAll(ZeusLogFields.VARSAYILANLAR);
         return defaults;
     }
 }
